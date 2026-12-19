@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# 기기별 로컬 오버라이드 (공유 제외)
+CLAUDE.local.md
+AGENTS.override.md
+
+# 비밀정보 / 환경변수
+.env
+.env.*
+*.pem
+*.key
