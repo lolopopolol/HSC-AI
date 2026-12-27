@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관심 아파트 주간 실거래가 추이</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">국토교통부 실거래가 모니터링 · pjt-apt</div>
+        <h1>관심 아파트 주간 시세 추이</h1>
+        <p class="subtitle" id="meta-summary">데이터를 불러오는 중입니다...</p>
+      </div>
+      <div class="hero-right">
+        <span class="status-pill" id="api-status-pill">상태 확인 중</span>
+        <div class="updated-at" id="updated-at"></div>
+      </div>
+    </header>
+
+    <div class="alert-banner hidden" id="partial-failure-banner" role="alert"></div>
+
+    <section class="panel selector-panel" aria-label="지역 및 아파트 선택">
+      <div class="selector-head">
+        <div class="region-tabs" id="region-tabs" role="tablist" aria-label="지역 필터"></div>
+      </div>
+      <div class="complex-groups" id="complex-groups"></div>
+    </section>
+
+    <section class="panel chart-panel" aria-label="선택 아파트 시세 추이">
+      <div class="detail-header">
+        <div>
+          <div class="detail-title-row">
+            <h2 id="selected-name">-</h2>
+            <span class="badge badge-region" id="selected-region"></span>
+            <span class="badge badge-dong" id="selected-umd"></span>
+          </div>
+          <p class="detail-meta" id="selected-note"></p>
+        </div>
+        <div class="detail-controls">
+          <div class="band-tabs" id="band-tabs" role="tablist" aria-label="평형 선택"></div>
+          <label class="toggle-chip" for="exclude-direct-toggle">
+            <input type="checkbox" id="exclude-direct-toggle" />
+            <span>직거래 제외</span>
+          </label>
+          <label class="toggle-chip" for="trend-toggle">
+            <input type="checkbox" id="trend-toggle" checked />
+            <span>최고·최저 연결선</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="chart-wrap">
+        <div class="chart-caption">
+          <span class="chart-title">주간(1주일 단위) 최소~최대 실거래가</span>
+          <div class="legend">
+            <span class="legend-item"><i class="dot dot-max"></i>최고가</span>
+            <span class="legend-item"><i class="dot dot-min"></i>최저가</span>
+            <span class="legend-item"><i class="bar-sample"></i>주간 범위</span>
+            <span class="legend-item"><i class="dot dot-single"></i>단일가</span>
+          </div>
+        </div>
+        <div class="svg-container" id="chart-container"></div>
+        <div class="tooltip hidden" id="chart-tooltip" role="status"></div>
+      </div>
+    </section>
+
+    <section class="panel table-panel" aria-label="개별 거래 내역">
+      <div class="section-head">
+        <h3>개별 실거래 내역</h3>
+        <span class="section-count" id="table-count">0건</span>
+      </div>
+      <div class="table-scroll">
+        <table class="trade-table">
+          <thead>
+            <tr>
+              <th>계약일</th>
+              <th class="num">거래금액</th>
+              <th class="num">전용면적(㎡)</th>
+              <th class="num">층</th>
+              <th>거래유형</th>
+              <th>중개사소재지</th>
+              <th>상태 / 비고</th>
+            </tr>
+          </thead>
+          <tbody id="trade-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="panel footer-panel">
+      <div class="footer-notes">
+        <h3>데이터 안내 및 한계</h3>
+        <ul id="meta-notes"></ul>
+      </div>
+      <details class="status-details">
+        <summary id="fetch-status-summary">API 월별 조회 상태 보기</summary>
+        <div class="table-scroll">
+          <table class="status-table">
+            <thead>
+              <tr>
+                <th>지역코드(LAWD_CD)</th>
+                <th>계약년월</th>
+                <th>상태</th>
+                <th class="num">수신 / 전체</th>
+                <th>응답코드 / 메시지</th>
+              </tr>
+            </thead>
+            <tbody id="status-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+      <div class="footer-links" id="footer-links"></div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
